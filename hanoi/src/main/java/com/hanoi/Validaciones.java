@@ -1,13 +1,12 @@
 package com.hanoi;
 import java.util.ArrayList;
+import java.util.Arrays;
 public class Validaciones {
-    private char elegirTorreOrigen;
-    private char elegirTorreDestino;
     ArrayList<Integer> torreA = new ArrayList<>() ;
-    ArrayList<Integer> torreB = new ArrayList<>() ;
+ ArrayList<Integer> torreB = new ArrayList<>() ;
     ArrayList<Integer> torreC = new ArrayList<>() ;
     // Constructor
-    public Validaciones ( ArrayList<Integer> torreA, ArrayList<Integer> torreB, ArrayList<Integer> torreC, int cantidadDiscos ){
+    public Validaciones (int cantidadDiscos){
         
         torreA = new ArrayList<>();
         torreB = new ArrayList<>();
@@ -18,65 +17,58 @@ public class Validaciones {
         }
     }
 
-    public static ArrayList<Integer> torreOrigen (char elegirTorreOrigen, ArrayList<Integer> torreA, ArrayList<Integer> torreB ,ArrayList<Integer> torreC){
+    public ArrayList<Integer> torreOrigen (char elegirTorreOrigen){
         
         return switch (elegirTorreOrigen) {
-            case 'a' -> torreA;
-            case 'b' -> torreB;
-            case 'c' -> torreC;
-            default -> throw new IllegalArgumentException("Torre inválida");
+            case 'a' -> this.torreA;
+            case 'b' -> this.torreB;
+            case 'c' -> this.torreC;
+            default -> null;
         };
-
+ 
     }
 
-    public static ArrayList<Integer> torreDestino (char elegirTorreDestino, ArrayList<Integer> torreA, ArrayList<Integer> torreB ,ArrayList<Integer> torreC){
+    public ArrayList<Integer> torreDestino (char elegirTorreDestino){     
         
         return switch (elegirTorreDestino) {
-            case 'a' -> torreA;
-            case 'b' -> torreB;
-            case 'c' -> torreC;
-            default -> throw new IllegalArgumentException("Torre inválida");
+            case 'a' -> this.torreA;
+            case 'b' -> this.torreB;
+            case 'c' -> this.torreC;
+            default -> null;
         };
 
     }
 
-    public boolean validoDiferenciaTorres(){
-        ArrayList<Integer> opcOrigen = torreOrigen(elegirTorreOrigen,torreA,torreB,torreC);
-        ArrayList<Integer> opcDestino = torreDestino(elegirTorreDestino,torreA,torreB,torreC);
-
-        return !opcOrigen.equals(opcDestino);
+    public  boolean validoDiferenciaTorres(ArrayList<Integer> torreOrigen, ArrayList<Integer> torreDestino){
+        return !torreOrigen.equals(torreDestino);
        
     }
 
-    public boolean validoOrigenVacio(){
-       
-        ArrayList<Integer> opcOrigen = torreOrigen(elegirTorreOrigen,torreA,torreB,torreC);
-
-        return !opcOrigen.isEmpty();
+    public boolean validoOrigenVacio(ArrayList<Integer> torreOrigen){      
+        return !torreOrigen.isEmpty();
     }
 
-    public boolean validoDestinoVacio(){
-       
-        ArrayList<Integer> opcDestino = torreDestino(elegirTorreDestino,torreA,torreB,torreC);
-
-        return opcDestino.isEmpty();
+    public boolean validoDestinoVacio(ArrayList<Integer> torreDestino){
+        return torreDestino.isEmpty(); 
     }
-    public boolean validoCompararOrigenDestino(){
-        ArrayList<Integer> opcOrigen = torreOrigen(elegirTorreOrigen,torreA,torreB,torreC);
-        ArrayList<Integer> opcDestino = torreDestino(elegirTorreDestino,torreA,torreB,torreC);
-
-        return opcOrigen.get(opcOrigen.size()-1)< opcDestino.get(opcDestino.size()-1) ;
+    public boolean validoCompararOrigenDestino(ArrayList<Integer> torreOrigen, ArrayList<Integer> torreDestino){
+        return torreOrigen.get(torreOrigen.size()-1)< torreDestino.get(torreDestino.size()-1) ;
     }
-    public void moverDisco (char elegirTorreOrigen ,char elegirTorreDestino,  ArrayList<Integer> torreA, ArrayList<Integer> torreB ,ArrayList<Integer> torreC){
-        ArrayList<Integer> torreOrigen = torreOrigen(elegirTorreOrigen,torreA,torreB,torreC);
-        ArrayList<Integer> torreDestino = torreDestino(elegirTorreDestino,torreA,torreB,torreC);
+    public void moverDisco (ArrayList<Integer> torreOrigen, ArrayList<Integer> torreDestino){
         int temporal  = torreOrigen.remove(torreOrigen.size()-1);
         torreDestino.add(temporal);
-    }
+    }               
 
-    public boolean seguirJuego (String opcionSalida){
-            return opcionSalida.equals("salir");
-            return !opcionSalida.equals("salir");
+    public static boolean seguirJuego (String opcionSalida){
+            return opcionSalida.equals("si");
     }
-
+    public void mostrarTorres() {
+        System.out.println("A -> " + torreA);
+        System.out.println("B -> " + torreB);
+        System.out.println("C -> " + torreC);
+        System.out.println();
+    }   
+    public boolean seguirJuegoTerminado() {
+        return torreB.equals(Arrays.asList(3, 2, 1)) || torreC.equals(Arrays.asList(3, 2, 1));
+    }
 }
